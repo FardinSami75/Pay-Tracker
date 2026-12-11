@@ -741,7 +741,7 @@ function render(){
   const k=S.month,inMonth=S.shifts.filter(s=>mKey(s.date)===k);
   const months=S.shifts.map(s=>mKey(s.date)).concat(S.tasks.map(t=>mKey(t.date))).sort();
   const tM=S.tasks.filter(t=>mKey(t.date)===k);
-  const minM=months[0]||k,maxM=[months[months.length-1]||k,mKey(todayStr)].sort()[1];
+  const minM=months[0]||k,maxM=[months[months.length-1]||k,addMonth(mKey(todayStr),3)].sort()[1]; // can look up to 3 months ahead (future paydays, scheduled shifts)
   $("prevM").disabled=k<=minM;$("nextM").disabled=k>=maxM;$("mLabel").textContent=mLabel(k);
   // summary
   let earn=0,h=0,sched=0;inMonth.forEach(s=>{const c=calc(s);earn+=c.earn;h+=c.paid;if(s.date>todayStr)sched+=c.earn});

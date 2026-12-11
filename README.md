@@ -141,6 +141,7 @@ All tables use row-level security, so each signed-in user only sees their own ro
 
 | Date | Change |
 |---|---|
+| 2026-12-11 | **Look ahead:** the month switcher now goes up to 3 months past the current month, so upcoming paydays (and scheduled shifts) for next month and later can be seen. |
 | 2026-11-26 | **Mercor per-task pay and Wed/Fri runs:** entries can be Hourly or Per task. Each entry picks Wednesday or Friday for its base pay and for its bonus, and each project remembers these choices. Paydays show the Wednesday and Friday runs separately. Excel has Pay type, Paid on and Bonus paid columns. Database: three new columns on `mercor_tasks` (see `setup.sql`). |
 | 2026-11-25 | **Fix — Winners breaks:** a Winners shift of exactly 5 hours now gets its 30-minute unpaid break (it was getting none). AV/IT is unchanged: exactly 5 hours has no break. |
 | 2026-11-09 | **"All time" shows its start date:** the By job toggle reads "Since May 2026", with the exact date of your first entry under the heading, so it's clear the totals only cover what has been logged. |
